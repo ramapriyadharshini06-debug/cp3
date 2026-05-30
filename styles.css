@@ -1,0 +1,318 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f1ec;
+  --surface: #ffffff;
+  --text: #202124;
+  --muted: #6f6a63;
+  --line: #ded8cf;
+  --accent: #1f7a68;
+  --accent-strong: #155f51;
+  --danger: #ba3d34;
+  --shadow: 0 24px 70px rgba(32, 33, 36, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    linear-gradient(135deg, rgba(31, 122, 104, 0.12), transparent 40%),
+    var(--bg);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.todo-app {
+  width: min(720px, 100%);
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.app-header,
+.app-footer,
+.task-item,
+.toolbar,
+.task-form {
+  display: flex;
+  align-items: center;
+}
+
+.app-header,
+.app-footer {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1;
+}
+
+.task-count {
+  min-width: 96px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+.task-form {
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.task-form input,
+.edit-input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfaf7;
+  color: var(--text);
+  outline: none;
+}
+
+.task-form input {
+  height: 48px;
+  padding: 0 14px;
+}
+
+.task-form input:focus,
+.edit-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(31, 122, 104, 0.16);
+}
+
+.task-form button,
+.filter-button,
+.text-button,
+.icon-button {
+  border: 0;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.task-form button {
+  height: 48px;
+  padding: 0 22px;
+  background: var(--accent);
+  color: white;
+}
+
+.task-form button:hover,
+.task-form button:focus-visible {
+  background: var(--accent-strong);
+}
+
+.toolbar {
+  gap: 8px;
+  margin: 20px 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8f6f1;
+}
+
+.filter-button {
+  flex: 1;
+  min-height: 38px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.filter-button.is-active {
+  background: var(--text);
+  color: white;
+}
+
+.task-list {
+  display: grid;
+  min-height: 92px;
+  margin: 0;
+  padding: 0;
+  gap: 10px;
+  list-style: none;
+}
+
+.task-list:empty::before {
+  display: grid;
+  min-height: 92px;
+  place-items: center;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  content: "No tasks match this filter";
+}
+
+.task-item {
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffdf9;
+}
+
+.task-item.is-completed .task-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.task-check {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.task-toggle {
+  position: absolute;
+  opacity: 0;
+}
+
+.custom-check {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  background: white;
+}
+
+.task-toggle:checked + .custom-check {
+  border-color: var(--accent);
+  background:
+    linear-gradient(135deg, transparent 55%, white 56%),
+    var(--accent);
+}
+
+.task-title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.edit-form {
+  flex: 1;
+  min-width: 0;
+}
+
+.edit-input {
+  height: 38px;
+  padding: 0 10px;
+}
+
+.task-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.icon-button,
+.text-button {
+  min-height: 34px;
+  padding: 0 10px;
+  background: #eee9df;
+  color: var(--text);
+}
+
+.delete-button {
+  color: var(--danger);
+}
+
+.icon-button:hover,
+.text-button:hover,
+.icon-button:focus-visible,
+.text-button:focus-visible {
+  background: #e2dbcf;
+}
+
+.app-footer {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.text-button {
+  color: var(--accent-strong);
+}
+
+.text-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 560px) {
+  .todo-app {
+    padding: 20px;
+  }
+
+  .app-header,
+  .app-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .task-form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .task-item {
+    align-items: flex-start;
+  }
+
+  .task-actions {
+    flex-direction: column;
+  }
+}
